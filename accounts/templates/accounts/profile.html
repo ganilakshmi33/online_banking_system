@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Online Banking</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #123c69;
+        }
+
+        .detail {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .detail p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #123c69;
+            overflow-wrap: anywhere;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background: #123c69;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .edit-form {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.edit-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.edit-form button {
+    padding: 12px 20px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px auto;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Online Banking</h2>
+</header>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <h2>My Profile</h2>
+        <p>Personal and Bank Account Details</p>
+
+        <div class="detail">
+            <label>First Name</label>
+            <p>{{ request.user.first_name }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Last Name</label>
+            <p>{{ request.user.last_name }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Username</label>
+            <p>{{ request.user.username }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Email Address</label>
+            <p>{{ request.user.email }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Account Number</label>
+            <p>{{ account.account_number }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Account Balance</label>
+            <p>₹ {{ account.balance }}</p>
+        </div>
+
+        <div class="detail">
+            <label>Account Created Date</label>
+            <p>{{ account.created_at|date:"d-m-Y" }}</p>
+        </div>
+<div class="edit-form">
+
+    <h2>Edit Profile</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Update Profile</button>
+    </form>
+
+</div>
+<div class="edit-form">
+
+    <h2>Edit Profile</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Update Profile</button>
+    </form>
+
+</div>
+        <a class="back" href="{% url 'change_password' %}">
+            Change Password
+        </a>
+        <a class="back" href="{% url 'dashboard' %}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
